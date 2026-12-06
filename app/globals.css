@@ -1197,3 +1197,28 @@ footer {
     font-size: 11px;
   }
 }
+
+/* The page uses the requested 80% scale; zoom preserves layout and hit targets. */
+.drer-snap-home {
+  zoom: 0.8;
+}
+.wrap {
+  max-width: none;
+  width: 100%;
+}
+.hero {
+  padding-block: 20px 26px;
+}
+.studio-container,
+.studio {
+  width: 100%;
+}
+.action-area:empty {
+  display: none;
+}
+.file-row > div {
+  flex: 1;
+}
+.file-row strong {
+  max-width: none;
+}

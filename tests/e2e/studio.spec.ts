@@ -214,9 +214,22 @@ test("studio uploads, processes, compares, exports, and works on mobile", async 
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "iloveclean",
-  );
+  const studio = page.getByRole("region", { name: "Noise reduction studio" });
+  await expect(studio).toBeVisible();
+  await expect(
+    page.getByText("Your original file stays unchanged."),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("heading", { name: "What gets cleaner?" }),
+  ).toHaveCount(0);
+  const layout = await page.evaluate(() => ({
+    zoom: getComputedStyle(document.querySelector(".drer-snap-home")!).zoom,
+    studioWidth: document.querySelector("#studio")!.getBoundingClientRect()
+      .width,
+    viewportWidth: window.innerWidth,
+  }));
+  expect(Number(layout.zoom)).toBe(0.8);
+  expect(layout.studioWidth).toBeGreaterThan(layout.viewportWidth * 0.9);
   await expect(
     page.getByRole("link", { name: "Check out DRER" }),
   ).toHaveAttribute("href", "https://drer.apcodesphere.xyz");

@@ -15,7 +15,6 @@ import {
   LockKeyhole,
   Pause,
   Play,
-  ShieldCheck,
   Sparkles,
   Upload,
   Volume2,
@@ -385,72 +384,8 @@ export default function Home() {
       </header>
       <main id="main">
         <section className="hero">
-          <div className="wrap hero-grid">
-            <div className="hero-copy">
-              <p className="eyebrow">LESS NOISE. MORE YOU.</p>
-              <h1>iloveclean</h1>
-              <p className="subtitle">
-                A cleaner recording.
-                <br />A clearer voice.
-              </p>
-              <p className="lead">
-                Reduce background noise in your audio or video. Upload a file,
-                choose a cleanup level, and hear the difference before you
-                download.
-              </p>
-              <ol className="workflow">
-                <li>
-                  <span>01</span>
-                  <div>
-                    <strong>Upload your recording</strong>
-                    <p>
-                      MP3, WAV, MP4, MOV and more. Up to 100 MB and 15 minutes.
-                    </p>
-                  </div>
-                </li>
-                <li>
-                  <span>02</span>
-                  <div>
-                    <strong>Start with Balanced</strong>
-                    <p>
-                      Increase the level if noise remains. Use a gentler setting
-                      if your voice sounds thin.
-                    </p>
-                  </div>
-                </li>
-                <li>
-                  <span>03</span>
-                  <div>
-                    <strong>Compare, then download</strong>
-                    <p>
-                      Switch between Original and Cleaned. Save your audio as
-                      WAV or video as MP4.
-                    </p>
-                  </div>
-                </li>
-              </ol>
-              <div className="cta">
-                <button
-                  className="btn primary"
-                  onClick={() => input.current?.click()}
-                >
-                  Upload a recording <ArrowUpRight size={16} />
-                </button>
-                <a
-                  className="secondary-link"
-                  href={REPO}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  View on GitHub <ArrowUpRight size={14} />
-                </a>
-              </div>
-              <p className="note">
-                <LockKeyhole size={12} /> Files are processed on this server and
-                deleted after about an hour.
-              </p>
-            </div>
-            <div className="robot-orbit">
+          <div className="wrap">
+            <div className="studio-container">
               <section
                 id="studio"
                 className={`studio ${file ? "has-file" : ""}`}
@@ -771,39 +706,33 @@ export default function Home() {
                       />
                     </div>
                   )}
-                  <div className="action-row">
-                    <span className="action-caption">
-                      <ShieldCheck size={14} />
-                      {done
-                        ? stale
-                          ? "New settings. Ready for another take?"
-                          : "Your clean take is ready."
-                        : "Your original file stays unchanged."}
-                    </span>
-                    <button
-                      className="clean-button"
-                      onClick={file ? clean : () => input.current?.click()}
-                      disabled={!!busy || ready === false}
-                    >
-                      {busy ? (
-                        <LoaderCircle className="spin" size={16} />
-                      ) : (
-                        <Sparkles size={16} />
-                      )}
-                      <span>
-                        {busy
-                          ? "Cleaning your recording"
-                          : !file
-                            ? "Choose a file first"
-                            : done
-                              ? stale
-                                ? "Clean with new settings"
-                                : "Run cleanup again"
-                              : "Clean my recording"}
-                      </span>
-                      <ArrowRight size={16} />
-                    </button>
-                  </div>
+                  {file && (
+                    <div className="action-row">
+                      <button
+                        className="clean-button"
+                        onClick={file ? clean : () => input.current?.click()}
+                        disabled={!!busy || ready === false}
+                      >
+                        {busy ? (
+                          <LoaderCircle className="spin" size={16} />
+                        ) : (
+                          <Sparkles size={16} />
+                        )}
+                        <span>
+                          {busy
+                            ? "Cleaning your recording"
+                            : !file
+                              ? "Choose a file first"
+                              : done
+                                ? stale
+                                  ? "Clean with new settings"
+                                  : "Run cleanup again"
+                                : "Clean my recording"}
+                        </span>
+                        <ArrowRight size={16} />
+                      </button>
+                    </div>
+                  )}
                   {done && (
                     <a
                       className="download-button"
@@ -824,54 +753,6 @@ export default function Home() {
             </div>
           </div>
         </section>
-        <div className="section section-features">
-          <div className="wrap">
-            <section className="product-section">
-              <h2 className="product-title">What gets cleaner?</h2>
-              <div>
-                <p className="product-copy">
-                  Steady hiss, fans, and room noise. Music, other voices, and
-                  heavy wind may remain.
-                </p>
-              </div>
-            </section>
-            <section className="product-section">
-              <h2 className="product-title">Stronger isn’t always better.</h2>
-              <div>
-                <p className="product-copy">
-                  More reduction can soften your voice. Start with Balanced and
-                  compare both versions before saving.
-                </p>
-              </div>
-            </section>
-            <section className="product-section">
-              <h2 className="product-title">Your video stays a video.</h2>
-              <div>
-                <p className="product-copy">
-                  The audio gets cleaned and your video exports as MP4.
-                  Audio-only files download as WAV.
-                </p>
-              </div>
-            </section>
-            <section className="product-section">
-              <h2 className="product-title">Free. Open source. Yours.</h2>
-              <div>
-                <p className="product-copy">
-                  No subscriptions or credits. Run iloveclean on your own
-                  computer to keep recordings local.
-                </p>
-                <a
-                  className="section-link"
-                  href={REPO}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Get the source <ArrowUpRight size={14} />
-                </a>
-              </div>
-            </section>
-          </div>
-        </div>
       </main>
       <footer>
         <div className="wrap footer-row">
