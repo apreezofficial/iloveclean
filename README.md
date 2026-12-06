@@ -77,6 +77,10 @@ Issues and pull requests are welcome. Please include a reproducible case, expect
 
 Possible next steps: neural speech enhancement, streaming multipart uploads, durable workers, authenticated multi-user storage, and additional export formats.
 
+## Design
+
+The interface takes visual direction from [Enigma AI by Abu Rayhan](https://dribbble.com/shots/26590778-Enigma-AI-The-Future-of-Intelligent-Conversation): violet lighting, fluted backdrops, gradient typography, and translucent panels. Background graphics are implemented in CSS and SVG; the reference artwork is not bundled.
+
 ## License
 
 [MIT](LICENSE). FFmpeg is a separately installed dependency with its own [licensing terms](https://ffmpeg.org/legal.html). Docker uses the Debian FFmpeg package; check its enabled codecs and distribution obligations when redistributing images.

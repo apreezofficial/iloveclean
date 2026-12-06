@@ -215,7 +215,7 @@ test("studio uploads, processes, compares, exports, and works on mobile", async 
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Good sound.",
+    "Your voice.",
   );
   await page.screenshot({
     path: "test-results/screenshots/studio.png",
