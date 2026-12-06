@@ -765,7 +765,7 @@ export default function Home() {
             target="_blank"
             rel="noreferrer"
           >
-            By ap <ArrowUpRight size={13} />
+            By ap
           </a>
         </div>
       </footer>

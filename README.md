@@ -92,6 +92,8 @@ Possible next steps: neural speech enhancement, streaming multipart uploads, dur
 
 The black-and-white interface puts the cleanup studio in a centered column at 75% desktop width, capped at 1200px, with a minimal header and footer. The navigation links to [DRER](https://drer.apcodesphere.xyz).
 
+The social preview uses a real 1200×630 screenshot of the empty studio (`public/og-image.png`). To refresh it after UI changes, build and start the app on port 3101, then run `npm run og:screenshot`. Set `OG_SCREENSHOT_URL` to use another local preview address. Open Graph and Twitter metadata use the same screenshot.
+
 ## License
 
 [MIT](LICENSE). FFmpeg is a separately installed dependency with its own [licensing terms](https://ffmpeg.org/legal.html). Docker uses the Debian FFmpeg package; check its enabled codecs and distribution obligations when redistributing images.

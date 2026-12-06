@@ -11,7 +11,8 @@
     "test:e2e": "playwright test",
     "check": "npm run typecheck && npm test && npm run build",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "og:screenshot": "node scripts/capture-og.mjs"
   },
   "keywords": [],
   "author": "",

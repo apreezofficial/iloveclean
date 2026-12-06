@@ -1227,3 +1227,16 @@ footer {
 .file-row strong {
   max-width: none;
 }
+
+/* Match DRER's handwritten signature while keeping the monochrome palette. */
+.footer-copy.by-ap {
+  color: #eeeeee;
+  font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.2;
+  transform: rotate(-5deg);
+}
+.footer-copy.by-ap:hover {
+  color: #ffffff;
+}
