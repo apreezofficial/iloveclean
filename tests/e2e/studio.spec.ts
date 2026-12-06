@@ -1,6 +1,6 @@
 import { test, expect, type APIRequestContext } from "@playwright/test";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 let dir: string, audio: Buffer, video: Buffer, silent: Buffer;
@@ -65,25 +65,25 @@ async function waitForJob(request: APIRequestContext, id: string) {
   return job;
 }
 function rms(input: Buffer, start = "0.3") {
-  const pcm = execFileSync(
-    ffmpeg,
-    [
-      "-v",
-      "error",
-      "-i",
-      "pipe:0",
-      "-ss",
-      start,
-      "-t",
-      "0.5",
-      "-f",
-      "s16le",
-      "-ac",
-      "1",
-      "pipe:1",
-    ],
-    { input },
-  );
+  // Use a seekable file: Linux can report EPIPE when FFmpeg exits after
+  // a short sample while Node is still writing the full recording to stdin.
+  const sample = path.join(dir, "rms-input.wav");
+  writeFileSync(sample, input);
+  const pcm = execFileSync(ffmpeg, [
+    "-v",
+    "error",
+    "-i",
+    sample,
+    "-ss",
+    start,
+    "-t",
+    "0.5",
+    "-f",
+    "s16le",
+    "-ac",
+    "1",
+    "pipe:1",
+  ]);
   let sum = 0;
   for (let i = 0; i < pcm.length; i += 2) sum += pcm.readInt16LE(i) ** 2;
   return Math.sqrt(sum / (pcm.length / 2));
@@ -139,12 +139,17 @@ test("preserves video and rejects a file without audio", async ({
   expect((await waitForJob(request, job.id)).state).toBe("done");
   const output = await request.get(`/api/jobs/${job.id}/file`);
   expect(output.headers()["content-type"]).toBe("video/mp4");
+  const exportedVideo = path.join(dir, "exported.mp4");
+  writeFileSync(exportedVideo, await output.body());
   const probe = JSON.parse(
-    execFileSync(
-      process.env.FFPROBE_PATH || "ffprobe",
-      ["-v", "error", "-show_streams", "-of", "json", "pipe:0"],
-      { input: await output.body() },
-    ).toString(),
+    execFileSync(process.env.FFPROBE_PATH || "ffprobe", [
+      "-v",
+      "error",
+      "-show_streams",
+      "-of",
+      "json",
+      exportedVideo,
+    ]).toString(),
   );
   expect(
     probe.streams.map((s: { codec_type: string }) => s.codec_type),
@@ -212,7 +217,10 @@ test("studio uploads, processes, compares, exports, and works on mobile", async 
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "Good sound.",
   );
-  await page.screenshot({ path: "docs/studio.png", fullPage: true });
+  await page.screenshot({
+    path: "test-results/screenshots/studio.png",
+    fullPage: true,
+  });
   await page
     .getByLabel("Upload audio or video")
     .setInputFiles({ name: "noisy.wav", mimeType: "audio/wav", buffer: audio });
@@ -253,6 +261,9 @@ test("studio uploads, processes, compares, exports, and works on mobile", async 
       () => document.documentElement.scrollWidth <= window.innerWidth,
     ),
   ).toBe(true);
-  await page.screenshot({ path: "docs/mobile.png", fullPage: true });
+  await page.screenshot({
+    path: "test-results/screenshots/mobile.png",
+    fullPage: true,
+  });
   expect(errors).toEqual([]);
 });
