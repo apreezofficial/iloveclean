@@ -90,7 +90,7 @@ Possible next steps: neural speech enhancement, streaming multipart uploads, dur
 
 ## Design
 
-The black-and-white interface puts the cleanup studio across the full page width at 80% scale, with a minimal header and footer. The navigation links to [DRER](https://drer.apcodesphere.xyz).
+The black-and-white interface puts the cleanup studio in a centered column at 75% desktop width, capped at 1200px, with a minimal header and footer. The navigation links to [DRER](https://drer.apcodesphere.xyz).
 
 ## License
 

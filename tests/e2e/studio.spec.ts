@@ -226,10 +226,15 @@ test("studio uploads, processes, compares, exports, and works on mobile", async 
     zoom: getComputedStyle(document.querySelector(".drer-snap-home")!).zoom,
     studioWidth: document.querySelector("#studio")!.getBoundingClientRect()
       .width,
+    studioLeft: document.querySelector("#studio")!.getBoundingClientRect().left,
     viewportWidth: window.innerWidth,
   }));
-  expect(Number(layout.zoom)).toBe(0.8);
-  expect(layout.studioWidth).toBeGreaterThan(layout.viewportWidth * 0.9);
+  expect(Number(layout.zoom)).toBe(1);
+  expect(layout.studioWidth / layout.viewportWidth).toBeCloseTo(0.75, 2);
+  expect(layout.studioLeft).toBeCloseTo(
+    (layout.viewportWidth - layout.studioWidth) / 2,
+    0,
+  );
   await expect(
     page.getByRole("link", { name: "Check out DRER" }),
   ).toHaveAttribute("href", "https://drer.apcodesphere.xyz");

@@ -1198,13 +1198,18 @@ footer {
   }
 }
 
-/* The page uses the requested 80% scale; zoom preserves layout and hit targets. */
-.drer-snap-home {
-  zoom: 0.8;
-}
+/* Keep one centered desktop column, like the reference's bounded content. */
 .wrap {
-  max-width: none;
-  width: 100%;
+  width: 75%;
+  max-width: 1200px;
+  padding-inline: 0;
+  margin-inline: auto;
+}
+@media (max-width: 900px) {
+  .wrap {
+    width: 100%;
+    padding-inline: var(--page-gutter);
+  }
 }
 .hero {
   padding-block: 20px 26px;
