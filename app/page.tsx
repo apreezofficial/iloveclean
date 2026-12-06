@@ -3,11 +3,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowDownToLine,
+  ArrowUpRight,
   ChevronDown,
   Plus,
-  Mic,
   FileVideo,
-  Headphones,
   ArrowRight,
   AudioLines,
   Check,
@@ -17,11 +16,9 @@ import {
   Pause,
   Play,
   ShieldCheck,
-  SlidersHorizontal,
   Sparkles,
   Upload,
   Volume2,
-  Waves,
   X,
 } from "lucide-react";
 import { LEVELS, type Settings } from "@/lib/filters";
@@ -84,7 +81,7 @@ function Waveform({
         height = rect.height;
       ctx.clearRect(0, 0, width, height);
       if (!samples.length) {
-        ctx.strokeStyle = "#77718e";
+        ctx.strokeStyle = "#555555";
         ctx.setLineDash([2, 7]);
         ctx.beginPath();
         ctx.moveTo(0, height / 2);
@@ -97,7 +94,7 @@ function Waveform({
         const sample = samples[Math.floor((i / count) * samples.length)];
         const h = Math.max(3, sample * (height - 12));
         ctx.fillStyle =
-          i / count < progress ? "#e0cdff" : clean ? "#ad8af0" : "#78708f";
+          i / count < progress ? "#ffffff" : clean ? "#b5b5b5" : "#747474";
         ctx.beginPath();
         ctx.roundRect((i * width) / count, (height - h) / 2, 2.5, h, 2);
         ctx.fill();
@@ -292,6 +289,11 @@ export default function Home() {
     reset();
     setFile(next);
     setSource(URL.createObjectURL(next));
+    requestAnimationFrame(() =>
+      document
+        .getElementById("studio")
+        ?.scrollIntoView({ block: "start", behavior: "instant" }),
+    );
   }
   async function clean() {
     if (!file || busy) return;
@@ -355,688 +357,537 @@ export default function Home() {
     }
   }
   return (
-    <>
-      <div className="hero-backdrop" aria-hidden="true">
-        <div className="flutes">
-          {Array.from({ length: 24 }, (_, i) => (
-            <i key={i} />
-          ))}
-        </div>
-        <svg className="circuit circuit-left" viewBox="0 0 500 600" fill="none">
-          {Array.from({ length: 9 }, (_, i) => (
-            <g key={i}>
-              <path
-                d={`M-30 ${90 + i * 48} H${70 + i * 9} l50 -45 h85 l55 55 h${90 - i * 6} l60 -55 h80`}
-              />
-              <circle cx={350 + i * 8} cy={100 + i * 48} r="7" />
-            </g>
-          ))}
-        </svg>
-        <svg
-          className="circuit circuit-right"
-          viewBox="0 0 500 600"
-          fill="none"
-        >
-          {Array.from({ length: 9 }, (_, i) => (
-            <g key={i}>
-              <path
-                d={`M-30 ${90 + i * 48} H${70 + i * 9} l50 -45 h85 l55 55 h${90 - i * 6} l60 -55 h80`}
-              />
-              <circle cx={350 + i * 8} cy={100 + i * 48} r="7" />
-            </g>
-          ))}
-        </svg>
-      </div>
-      <header className="nav">
+    <div className="drer-snap-home">
+      <header className="top-nav wrap">
         <a href="/" className="brand" aria-label="iloveclean home">
-          <span className="brand-icon">
-            <AudioLines size={25} />
-          </span>
-          ilove<span>clean</span>
+          <AudioLines size={24} /> iloveclean
+          <span className="open-label">OPEN SOURCE</span>
         </a>
         <nav aria-label="Main navigation">
-          <a href="#" className="nav-active">
-            Home
-          </a>
-          <a href="#studio">Studio</a>
-          <a href="#how-it-works">How it works</a>
-          <a href="#faq">FAQs</a>
-        </nav>
-        <a className="github-link" href={REPO} target="_blank" rel="noreferrer">
-          <Github size={17} />
-          <span>GitHub</span>
-          <ArrowRight size={15} />
-        </a>
-      </header>
-      <main>
-        <section className="hero" aria-label="Recording cleanup">
-          <div className="intro">
-            <div className="eyebrow">
-              <span className="live-dot" /> LESS NOISE. MORE POSSIBILITY.
-            </div>
-            <h1>
-              Your voice.
-              <br />
-              <span>Without the noise.</span>
-            </h1>
-            <p>
-              Give your recording the clarity it deserves.
-              <br />
-              Remove the background. Keep what matters.
-            </p>
-          </div>
-          <section
-            id="studio"
-            className={`studio ${file ? "has-file" : ""}`}
-            aria-label="Noise reduction studio"
+          <a
+            className="drer-link"
+            href="https://drer.apcodesphere.xyz"
+            target="_blank"
+            rel="noreferrer"
           >
-            <div className="studio-header">
-              <span>
-                <Sparkles size={16} /> A clearer take starts here
-              </span>
-              <span className="session-tag">
-                <LockKeyhole size={12} /> Private on your server
-              </span>
-            </div>
-            <input
-              ref={input}
-              type="file"
-              className="sr-only"
-              aria-label="Upload audio or video"
-              accept="audio/*,video/*,.mkv,.flac,.m4a"
-              onChange={(e) => choose(e.target.files?.[0])}
-            />
-            {!file ? (
-              <button
-                className={`dropzone ${dragging ? "dragging" : ""}`}
-                onClick={() => input.current?.click()}
-                onDragOver={(e) => {
-                  e.preventDefault();
-                  setDragging(true);
-                }}
-                onDragLeave={() => setDragging(false)}
-                onDrop={(e) => {
-                  e.preventDefault();
-                  setDragging(false);
-                  choose(e.dataTransfer.files[0]);
-                }}
-              >
-                <span className="drop-top">
-                  <span>Drop the noise right here.</span>
-                  <span className="upload-badge">
-                    <Upload size={17} /> Upload a file
-                  </span>
-                </span>
-                <span className="drop-center">
-                  <span className="upload-orbit">
-                    <AudioLines size={30} />
-                    <span>
-                      <Plus size={11} />
-                    </span>
-                  </span>
-                  <strong>Your next clean take.</strong>
-                  <span>Drop an audio or video file, or click to browse</span>
-                </span>
-                <small>MP4, MOV, MP3, WAV & more · Up to 100 MB · 15 min</small>
-              </button>
-            ) : (
-              <div className="loaded">
-                <div className="file-row">
-                  <span className="file-icon">
-                    {isVideo ? (
-                      <FileVideo size={23} />
-                    ) : (
-                      <FileAudio2 size={23} />
-                    )}
-                  </span>
-                  <div>
-                    <strong title={file.name}>{file.name}</strong>
-                    <span>
-                      {(file.size / 1024 / 1024).toFixed(1)} MB ·{" "}
-                      {isVideo ? "Video" : "Audio"} recording
-                    </span>
-                  </div>
-                  <button
-                    className="icon-button"
-                    aria-label="Remove file and cancel processing"
-                    onClick={reset}
-                  >
-                    <X size={19} />
-                  </button>
-                </div>
-                <div className={`media-preview ${isVideo ? "has-video" : ""}`}>
-                  <video
-                    ref={player}
-                    src={mediaSource}
-                    playsInline
-                    preload="metadata"
-                    onPlay={() => setPlaying(true)}
-                    onPause={() => setPlaying(false)}
-                    onEnded={() => setPlaying(false)}
-                    onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
-                    onLoadedMetadata={(e) => {
-                      setDuration(e.currentTarget.duration);
-                      const pending = seekAfterLoad.current;
-                      if (pending) {
-                        e.currentTarget.currentTime = Math.min(
-                          pending.time,
-                          e.currentTarget.duration || pending.time,
-                        );
-                        if (pending.play)
-                          void e.currentTarget.play().catch(() => {});
-                        seekAfterLoad.current = null;
-                      }
-                    }}
-                    onError={() => {
-                      /* The server supports formats that some browsers cannot preview. */
-                    }}
-                  />
-                </div>
-              </div>
-            )}
-            <div className="composer-toolbar">
-              <span className="tool-pill">
-                <AudioLines size={14} /> Audio & video
-              </span>
-              <a className="tool-pill" href="#cleanup-settings">
-                <SlidersHorizontal size={13} /> Adjust your clean
-              </a>
-              <span className="toolbar-end">
-                <Mic size={15} />
-                <span className="mini-wave">▂▅▃▇▅▂</span>
-              </span>
-            </div>
-            <div id="cleanup-settings" className="cleanup-settings">
-              <div className="settings-title">
-                <div>
-                  <span className="section-kicker">YOUR SOUND. YOUR CALL.</span>
-                  <h2>Find your level of clean.</h2>
-                </div>
-                <span className="strength-tag">
-                  {String(settings.level).padStart(2, "0")}
-                  <span> / 05</span>
-                </span>
-              </div>
-              <div className="level-buttons" aria-label="Cleanup presets">
-                {LEVELS.map((level, i) => (
-                  <button
-                    key={level.name}
-                    aria-label={level.name}
-                    aria-pressed={settings.level === i + 1}
-                    disabled={!!busy}
-                    onClick={() => setSettings((s) => ({ ...s, level: i + 1 }))}
-                  >
-                    <span>0{i + 1}</span>
-                    <strong>{level.name}</strong>
-                  </button>
-                ))}
-              </div>
-              <div className="strength-row">
-                <label htmlFor="strength">Noise reduction</label>
-                <input
-                  id="strength"
-                  type="range"
-                  min="1"
-                  max="5"
-                  step="1"
-                  disabled={!!busy}
-                  value={settings.level}
-                  style={
-                    {
-                      "--fill": `${(settings.level - 1) * 25}%`,
-                    } as React.CSSProperties
-                  }
-                  onChange={(e) =>
-                    setSettings((s) => ({
-                      ...s,
-                      level: Number(e.target.value),
-                    }))
-                  }
-                />
-                <span>{selected.name}</span>
-              </div>
-              <p className="preset-description" aria-live="polite">
-                {selected.description}
-              </p>
-              <div className="toggles">
-                <label className="toggle-row">
-                  <span>
-                    <strong>Remove rumble</strong>
-                    <small>Low-end wind & vibration</small>
-                  </span>
-                  <input
-                    type="checkbox"
-                    checked={settings.rumble}
-                    disabled={!!busy}
-                    onChange={(e) =>
-                      setSettings((s) => ({ ...s, rumble: e.target.checked }))
-                    }
-                  />
-                  <span className="toggle" aria-hidden="true" />
-                </label>
-                <label className="toggle-row">
-                  <span>
-                    <strong>Quieter pauses</strong>
-                    <small>Less noise between words</small>
-                  </span>
-                  <input
-                    type="checkbox"
-                    checked={settings.gate}
-                    disabled={!!busy}
-                    onChange={(e) =>
-                      setSettings((s) => ({ ...s, gate: e.target.checked }))
-                    }
-                  />
-                  <span className="toggle" aria-hidden="true" />
-                </label>
-              </div>
-            </div>
-            {file && (
-              <div className="preview-panel">
-                <div className="preview-heading">
-                  <span className="section-kicker">HEAR THE DIFFERENCE</span>
-                  <div className="compare" aria-label="Compare recording">
-                    <button
-                      aria-pressed={mode === "original"}
-                      onClick={() => switchMode("original")}
-                    >
-                      Original
-                    </button>
-                    <button
-                      aria-pressed={mode === "clean"}
-                      disabled={!done}
-                      onClick={() => switchMode("clean")}
-                    >
-                      Cleaned <Sparkles size={11} />
-                    </button>
-                  </div>
-                </div>
-                <div className="player">
-                  <div className="wave-top">
-                    <span>
-                      <span
-                        className={`tiny-dot ${mode === "clean" ? "violet" : ""}`}
-                      />
-                      {mode === "clean"
-                        ? `CLEANED · ${LEVELS[(job?.settings.level || 2) - 1].name.toUpperCase()}`
-                        : "ORIGINAL RECORDING"}
-                    </span>
-                    <span>{clock(duration)}</span>
-                  </div>
-                  <Waveform
-                    samples={waves[mode]}
-                    progress={duration ? time / duration : 0}
-                    clean={mode === "clean"}
-                  />
-                  <input
-                    className="seek"
-                    aria-label="Playback position"
-                    type="range"
-                    min="0"
-                    max={Number.isFinite(duration) ? duration || 1 : 1}
-                    step="0.1"
-                    value={Math.min(
-                      time,
-                      Number.isFinite(duration) ? duration || 1 : 1,
-                    )}
-                    disabled={!duration}
-                    onChange={(e) => {
-                      if (player.current) {
-                        player.current.currentTime = Number(e.target.value);
-                        setTime(Number(e.target.value));
-                      }
-                    }}
-                  />
-                  <div className="transport">
-                    <button
-                      className="play-button"
-                      aria-label={playing ? "Pause" : "Play recording"}
-                      onClick={play}
-                    >
-                      {playing ? (
-                        <Pause size={15} fill="currentColor" />
-                      ) : (
-                        <Play size={15} fill="currentColor" />
-                      )}
-                    </button>
-                    <span className="time">
-                      {clock(time)} <span>/ {clock(duration)}</span>
-                    </span>
-                    <span className="preview-note">
-                      {waves[mode].length
-                        ? "Recording waveform"
-                        : "Playback preview"}
-                    </span>
-                    <Volume2 size={16} />
-                  </div>
-                </div>
-              </div>
-            )}
-            <div className="action-area">
-              {ready === false && (
-                <p className="server-warning">
-                  FFmpeg isn’t ready on this server. See the setup guide in the
-                  repository.
-                </p>
-              )}
-              {error && (
-                <div className="error" role="alert">
-                  {error}
-                </div>
-              )}
-              {busy && (
-                <div className="processing" role="status">
-                  <div>
-                    <span>
-                      {uploading
-                        ? "Uploading your recording…"
-                        : "Cleaning your recording…"}
-                    </span>
-                    <span>{uploading ? "" : `${job?.progress || 0}%`}</span>
-                  </div>
-                  <progress
-                    max="100"
-                    value={uploading ? undefined : job?.progress || 0}
-                  />
-                </div>
-              )}
-              <div className="action-row">
-                <span className="action-caption">
-                  <ShieldCheck size={14} />
-                  {done
-                    ? stale
-                      ? "New settings. Ready for another take?"
-                      : "Your clean take is ready."
-                    : "No signup. No credits. Just clarity."}
-                </span>
-                <button
-                  className="clean-button"
-                  onClick={file ? clean : () => input.current?.click()}
-                  disabled={!!busy || ready === false}
-                >
-                  {busy ? (
-                    <LoaderCircle className="spin" size={16} />
-                  ) : (
-                    <Sparkles size={16} />
-                  )}
-                  <span>
-                    {busy
-                      ? "Cleaning your recording"
-                      : !file
-                        ? "Choose a recording"
-                        : done
-                          ? stale
-                            ? "Clean with new settings"
-                            : "Run cleanup again"
-                          : "Clean my recording"}
-                  </span>
-                  <ArrowRight size={16} />
-                </button>
-              </div>
-              {done && (
-                <a className="download-button" href={`${output}?download=1`}>
-                  <ArrowDownToLine size={17} /> Download{" "}
-                  {job.mime?.startsWith("video") ? "MP4" : "WAV"}
-                  <Check size={15} />
-                </a>
-              )}
-              {busy && (
-                <button className="cancel-button" onClick={reset}>
-                  Cancel and remove file
-                </button>
-              )}
-            </div>
-          </section>
-          <div className="hero-note">
-            <LockKeyhole size={12} />
-            <span>
-              No third-party processing. Files auto-delete within about an hour.
-            </span>
-          </div>
-          <div className="formats">
-            <span>ONE STUDIO. ALL YOUR TAKES.</span>
-            <div>
-              <span>
-                <FileVideo size={20} /> MP4
-              </span>
-              <span>
-                <Waves size={21} /> WAV
-              </span>
-              <span>
-                <Headphones size={20} /> MP3
-              </span>
-              <span>
-                <Play size={19} /> MOV
-              </span>
-              <span>
-                <AudioLines size={20} /> FLAC
-              </span>
-            </div>
-          </div>
-        </section>
-        <section className="features" id="features">
-          <div className="section-heading">
-            <span className="eyebrow">SOUND LIKE YOURSELF. ONLY CLEARER.</span>
-            <h2>
-              A little less background.
-              <br />
-              <span>A lot more you.</span>
-            </h2>
-            <p>
-              Everything you need to turn a noisy recording
-              <br />
-              into a take worth sharing.
-            </p>
-          </div>
-          <div className="feature-grid">
-            <article>
-              <span className="feature-icon">
-                <AudioLines size={26} />
-              </span>
-              <h3>Keep the conversation.</h3>
-              <p>
-                Reduce steady hiss, fans, and room noise so your voice has space
-                to be heard.
-              </p>
-              <span className="card-detail">
-                Audio noise reduction <ArrowRight size={14} />
-              </span>
-            </article>
-            <article>
-              <span className="feature-icon">
-                <SlidersHorizontal size={25} />
-              </span>
-              <h3>Dial in the difference.</h3>
-              <p>
-                Five degrees of clean, from a gentle touch to a deeper pass. You
-                choose the balance.
-              </p>
-              <span className="card-detail">
-                Five cleanup levels <ArrowRight size={14} />
-              </span>
-            </article>
-            <article>
-              <span className="feature-icon">
-                <FileVideo size={25} />
-              </span>
-              <h3>Clean sound. Same story.</h3>
-              <p>
-                Bring your audio or video. Compare the result, then export a WAV
-                or cleaned MP4.
-              </p>
-              <span className="card-detail">
-                Audio & video export <ArrowRight size={14} />
-              </span>
-            </article>
-            <article>
-              <span className="feature-icon">
-                <ShieldCheck size={26} />
-              </span>
-              <h3>Yours from the start.</h3>
-              <p>
-                Run it on your own server. No paid processing API. Open source,
-                all the way down.
-              </p>
-              <a
-                className="card-detail"
-                href={REPO}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Free & open source <ArrowRight size={14} />
-              </a>
-            </article>
-          </div>
-        </section>
-        <section id="how-it-works" className="how">
-          <div className="sound-art" aria-hidden="true">
-            <div className="sound-rings" />
-            <div className="sound-bars">
-              {Array.from({ length: 31 }, (_, i) => (
-                <i
-                  key={i}
-                  style={{ height: `${18 + Math.sin(i * 1.8) ** 2 * 65}%` }}
-                />
-              ))}
-            </div>
-            <span>
-              <span className="live-dot" /> CLARITY, IN THREE STEPS
-            </span>
-          </div>
-          <div className="how-content">
-            <span className="eyebrow">FROM RAW TO READY.</span>
-            <h2>
-              Less work.
-              <br />
-              <span>Better sound.</span>
-            </h2>
-            <div className="how-steps">
-              <p>
-                <span>01</span>
-                <strong>Bring your recording</strong>
-                <small>
-                  Drop in an audio or video file. We’ll find the audio track.
-                </small>
-              </p>
-              <p>
-                <span>02</span>
-                <strong>Make it your kind of clean</strong>
-                <small>
-                  Choose a level and compare the original with your cleaned
-                  take.
-                </small>
-              </p>
-              <p>
-                <span>03</span>
-                <strong>Keep the good part</strong>
-                <small>Download your recording and get back to creating.</small>
-              </p>
-            </div>
-          </div>
-        </section>
-        <section id="faq" className="faq">
-          <div>
-            <span className="eyebrow">A LITTLE MORE CLARITY.</span>
-            <h2>
-              Good questions.
-              <br />
-              <span>Clear answers.</span>
-            </h2>
-            <p>
-              A few things to know before
-              <br />
-              your next clean take.
-            </p>
-            <a href={REPO} target="_blank" rel="noreferrer">
-              Explore the project <ArrowRight size={16} />
-            </a>
-          </div>
-          <div className="faq-list">
-            <details>
-              <summary>
-                What kind of noise can I remove?
-                <ChevronDown size={17} />
-              </summary>
-              <p>
-                Cleanup works best on steady hiss, fans, hum, and room noise.
-                Music, competing voices, and heavy wind can remain. This is
-                spectral noise reduction, rather than voice isolation.
-              </p>
-            </details>
-            <details>
-              <summary>
-                Will it change the sound of my voice?
-                <ChevronDown size={17} />
-              </summary>
-              <p>
-                Higher levels can soften or distort speech. Start with Balanced,
-                compare both versions, and increase the level only as much as
-                your recording needs.
-              </p>
-            </details>
-            <details>
-              <summary>
-                Where does my recording go?
-                <ChevronDown size={17} />
-              </summary>
-              <p>
-                Your file is processed on the server running iloveclean, with no
-                third-party audio processing service. Run the app locally to
-                keep media on your computer. Files expire after one hour and are
-                deleted by a sweep that runs each minute.
-              </p>
-            </details>
-            <details>
-              <summary>
-                Which files can I use?
-                <ChevronDown size={17} />
-              </summary>
-              <p>
-                Common audio and video formats including MP3, WAV, FLAC, M4A,
-                MP4, MOV, and WebM are supported, up to 100 MB and 15 minutes.
-                Browser preview support can vary. Audio exports as WAV and video
-                as MP4.
-              </p>
-            </details>
-            <details>
-              <summary>
-                Is it really free and open source?
-                <ChevronDown size={17} />
-              </summary>
-              <p>
-                Yes. iloveclean is MIT licensed with no subscription or credits.
-                You need a server or computer with Node.js and FFmpeg, or
-                Docker, to run it.
-              </p>
-            </details>
-          </div>
-        </section>
-        <section className="closing">
-          <div className="closing-glow" aria-hidden="true" />
-          <span className="eyebrow">YOUR NEXT TAKE, REIMAGINED.</span>
-          <h2>
-            Let your voice
-            <br />
-            <span>take the spotlight.</span>
-          </h2>
-          <a href="#studio">
-            Find your clean <ArrowRight size={17} />
+            Check out DRER <ArrowUpRight size={15} />
           </a>
-          <p>Free to use. Open to everyone.</p>
+          <a
+            className="github-link"
+            href={REPO}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Github size={16} />
+            <span>GitHub</span>
+          </a>
+        </nav>
+      </header>
+      <main id="main">
+        <section className="hero">
+          <div className="wrap hero-grid">
+            <div className="hero-copy">
+              <p className="eyebrow">LESS NOISE. MORE YOU.</p>
+              <h1>iloveclean</h1>
+              <p className="subtitle">
+                A cleaner recording.
+                <br />A clearer voice.
+              </p>
+              <p className="lead">
+                Reduce background noise in your audio or video. Upload a file,
+                choose a cleanup level, and hear the difference before you
+                download.
+              </p>
+              <ol className="workflow">
+                <li>
+                  <span>01</span>
+                  <div>
+                    <strong>Upload your recording</strong>
+                    <p>
+                      MP3, WAV, MP4, MOV and more. Up to 100 MB and 15 minutes.
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <span>02</span>
+                  <div>
+                    <strong>Start with Balanced</strong>
+                    <p>
+                      Increase the level if noise remains. Use a gentler setting
+                      if your voice sounds thin.
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <span>03</span>
+                  <div>
+                    <strong>Compare, then download</strong>
+                    <p>
+                      Switch between Original and Cleaned. Save your audio as
+                      WAV or video as MP4.
+                    </p>
+                  </div>
+                </li>
+              </ol>
+              <div className="cta">
+                <button
+                  className="btn primary"
+                  onClick={() => input.current?.click()}
+                >
+                  Upload a recording <ArrowUpRight size={16} />
+                </button>
+                <a
+                  className="secondary-link"
+                  href={REPO}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  View on GitHub <ArrowUpRight size={14} />
+                </a>
+              </div>
+              <p className="note">
+                <LockKeyhole size={12} /> Files are processed on this server and
+                deleted after about an hour.
+              </p>
+            </div>
+            <div className="robot-orbit">
+              <section
+                id="studio"
+                className={`studio ${file ? "has-file" : ""}`}
+                aria-label="Noise reduction studio"
+              >
+                <div className="studio-header">
+                  <span>
+                    <Sparkles size={16} /> Upload your recording
+                  </span>
+                  <span className="session-tag">
+                    <LockKeyhole size={12} /> No account needed
+                  </span>
+                </div>
+                <input
+                  ref={input}
+                  type="file"
+                  className="sr-only"
+                  aria-label="Upload audio or video"
+                  accept="audio/*,video/*,.mkv,.flac,.m4a"
+                  onChange={(e) => choose(e.target.files?.[0])}
+                />
+                {!file ? (
+                  <button
+                    className={`dropzone ${dragging ? "dragging" : ""}`}
+                    onClick={() => input.current?.click()}
+                    onDragOver={(e) => {
+                      e.preventDefault();
+                      setDragging(true);
+                    }}
+                    onDragLeave={() => setDragging(false)}
+                    onDrop={(e) => {
+                      e.preventDefault();
+                      setDragging(false);
+                      choose(e.dataTransfer.files[0]);
+                    }}
+                  >
+                    <span className="drop-center">
+                      <span className="upload-orbit">
+                        <AudioLines size={30} />
+                        <span>
+                          <Plus size={11} />
+                        </span>
+                      </span>
+                      <strong>Drop your audio or video here.</strong>
+                      <span>or drag and drop it here</span>
+                    </span>
+                    <small>
+                      MP4, MOV, MP3, WAV & more · Up to 100 MB · 15 min
+                    </small>
+                  </button>
+                ) : (
+                  <div className="loaded">
+                    <div className="file-row">
+                      <span className="file-icon">
+                        {isVideo ? (
+                          <FileVideo size={23} />
+                        ) : (
+                          <FileAudio2 size={23} />
+                        )}
+                      </span>
+                      <div>
+                        <strong title={file.name}>{file.name}</strong>
+                        <span>
+                          {(file.size / 1024 / 1024).toFixed(1)} MB ·{" "}
+                          {isVideo ? "Video" : "Audio"} recording
+                        </span>
+                      </div>
+                      <button
+                        className="icon-button"
+                        aria-label="Remove file and cancel processing"
+                        onClick={reset}
+                      >
+                        <X size={19} />
+                      </button>
+                    </div>
+                    <div
+                      className={`media-preview ${isVideo ? "has-video" : ""}`}
+                    >
+                      <video
+                        ref={player}
+                        src={mediaSource}
+                        playsInline
+                        preload="metadata"
+                        onPlay={() => setPlaying(true)}
+                        onPause={() => setPlaying(false)}
+                        onEnded={() => setPlaying(false)}
+                        onTimeUpdate={(e) =>
+                          setTime(e.currentTarget.currentTime)
+                        }
+                        onLoadedMetadata={(e) => {
+                          setDuration(e.currentTarget.duration);
+                          const pending = seekAfterLoad.current;
+                          if (pending) {
+                            e.currentTarget.currentTime = Math.min(
+                              pending.time,
+                              e.currentTarget.duration || pending.time,
+                            );
+                            if (pending.play)
+                              void e.currentTarget.play().catch(() => {});
+                            seekAfterLoad.current = null;
+                          }
+                        }}
+                        onError={() => {
+                          /* The server supports formats that some browsers cannot preview. */
+                        }}
+                      />
+                    </div>
+                  </div>
+                )}
+                <div id="cleanup-settings" className="cleanup-settings">
+                  <div className="settings-title">
+                    <div>
+                      <span className="section-kicker">
+                        02 / CHOOSE YOUR CLEANUP
+                      </span>
+                      <h2>How much noise should we reduce?</h2>
+                    </div>
+                    <span className="strength-tag">
+                      {String(settings.level).padStart(2, "0")}
+                      <span> / 05</span>
+                    </span>
+                  </div>
+                  <div className="level-buttons" aria-label="Cleanup presets">
+                    {LEVELS.map((level, i) => (
+                      <button
+                        key={level.name}
+                        aria-label={level.name}
+                        aria-pressed={settings.level === i + 1}
+                        disabled={!!busy}
+                        onClick={() =>
+                          setSettings((s) => ({ ...s, level: i + 1 }))
+                        }
+                      >
+                        <span>0{i + 1}</span>
+                        <strong>{level.name}</strong>
+                      </button>
+                    ))}
+                  </div>
+                  <div className="strength-row">
+                    <label htmlFor="strength">Noise reduction</label>
+                    <input
+                      id="strength"
+                      type="range"
+                      min="1"
+                      max="5"
+                      step="1"
+                      disabled={!!busy}
+                      value={settings.level}
+                      style={
+                        {
+                          "--fill": `${(settings.level - 1) * 25}%`,
+                        } as React.CSSProperties
+                      }
+                      onChange={(e) =>
+                        setSettings((s) => ({
+                          ...s,
+                          level: Number(e.target.value),
+                        }))
+                      }
+                    />
+                    <span>{selected.name}</span>
+                  </div>
+                  <p className="preset-description" aria-live="polite">
+                    {selected.description}
+                  </p>
+                  <details className="advanced">
+                    <summary>
+                      More options <ChevronDown size={14} />
+                    </summary>
+                    <div className="toggles">
+                      <label className="toggle-row">
+                        <span>
+                          <strong>Remove rumble</strong>
+                          <small>Use for wind or low hum</small>
+                        </span>
+                        <input
+                          type="checkbox"
+                          checked={settings.rumble}
+                          disabled={!!busy}
+                          onChange={(e) =>
+                            setSettings((s) => ({
+                              ...s,
+                              rumble: e.target.checked,
+                            }))
+                          }
+                        />
+                        <span className="toggle" aria-hidden="true" />
+                      </label>
+                      <label className="toggle-row">
+                        <span>
+                          <strong>Quieter pauses</strong>
+                          <small>Turn down gaps in speech</small>
+                        </span>
+                        <input
+                          type="checkbox"
+                          checked={settings.gate}
+                          disabled={!!busy}
+                          onChange={(e) =>
+                            setSettings((s) => ({
+                              ...s,
+                              gate: e.target.checked,
+                            }))
+                          }
+                        />
+                        <span className="toggle" aria-hidden="true" />
+                      </label>
+                    </div>
+                  </details>
+                </div>
+                {file && (
+                  <div className="preview-panel">
+                    <div className="preview-heading">
+                      <span className="section-kicker">
+                        03 / LISTEN, COMPARE & DOWNLOAD
+                      </span>
+                      <div className="compare" aria-label="Compare recording">
+                        <button
+                          aria-pressed={mode === "original"}
+                          onClick={() => switchMode("original")}
+                        >
+                          Original
+                        </button>
+                        <button
+                          aria-pressed={mode === "clean"}
+                          disabled={!done}
+                          onClick={() => switchMode("clean")}
+                        >
+                          Cleaned <Sparkles size={11} />
+                        </button>
+                      </div>
+                    </div>
+                    <div className="player">
+                      <div className="wave-top">
+                        <span>
+                          <span
+                            className={`tiny-dot ${mode === "clean" ? "violet" : ""}`}
+                          />
+                          {mode === "clean"
+                            ? `CLEANED · ${LEVELS[(job?.settings.level || 2) - 1].name.toUpperCase()}`
+                            : "ORIGINAL RECORDING"}
+                        </span>
+                        <span>{clock(duration)}</span>
+                      </div>
+                      <Waveform
+                        samples={waves[mode]}
+                        progress={duration ? time / duration : 0}
+                        clean={mode === "clean"}
+                      />
+                      <input
+                        className="seek"
+                        aria-label="Playback position"
+                        type="range"
+                        min="0"
+                        max={Number.isFinite(duration) ? duration || 1 : 1}
+                        step="0.1"
+                        value={Math.min(
+                          time,
+                          Number.isFinite(duration) ? duration || 1 : 1,
+                        )}
+                        disabled={!duration}
+                        onChange={(e) => {
+                          if (player.current) {
+                            player.current.currentTime = Number(e.target.value);
+                            setTime(Number(e.target.value));
+                          }
+                        }}
+                      />
+                      <div className="transport">
+                        <button
+                          className="play-button"
+                          aria-label={playing ? "Pause" : "Play recording"}
+                          onClick={play}
+                        >
+                          {playing ? (
+                            <Pause size={15} fill="currentColor" />
+                          ) : (
+                            <Play size={15} fill="currentColor" />
+                          )}
+                        </button>
+                        <span className="time">
+                          {clock(time)} <span>/ {clock(duration)}</span>
+                        </span>
+                        <span className="preview-note">
+                          {waves[mode].length
+                            ? "Recording waveform"
+                            : "Playback preview"}
+                        </span>
+                        <Volume2 size={16} />
+                      </div>
+                    </div>
+                  </div>
+                )}
+                <div className="action-area">
+                  {ready === false && (
+                    <p className="server-warning">
+                      FFmpeg isn’t ready on this server. See the setup guide in
+                      the repository.
+                    </p>
+                  )}
+                  {error && (
+                    <div className="error" role="alert">
+                      {error}
+                    </div>
+                  )}
+                  {busy && (
+                    <div className="processing" role="status">
+                      <div>
+                        <span>
+                          {uploading
+                            ? "Uploading your recording…"
+                            : "Cleaning your recording…"}
+                        </span>
+                        <span>{uploading ? "" : `${job?.progress || 0}%`}</span>
+                      </div>
+                      <progress
+                        max="100"
+                        value={uploading ? undefined : job?.progress || 0}
+                      />
+                    </div>
+                  )}
+                  <div className="action-row">
+                    <span className="action-caption">
+                      <ShieldCheck size={14} />
+                      {done
+                        ? stale
+                          ? "New settings. Ready for another take?"
+                          : "Your clean take is ready."
+                        : "Your original file stays unchanged."}
+                    </span>
+                    <button
+                      className="clean-button"
+                      onClick={file ? clean : () => input.current?.click()}
+                      disabled={!!busy || ready === false}
+                    >
+                      {busy ? (
+                        <LoaderCircle className="spin" size={16} />
+                      ) : (
+                        <Sparkles size={16} />
+                      )}
+                      <span>
+                        {busy
+                          ? "Cleaning your recording"
+                          : !file
+                            ? "Choose a file first"
+                            : done
+                              ? stale
+                                ? "Clean with new settings"
+                                : "Run cleanup again"
+                              : "Clean my recording"}
+                      </span>
+                      <ArrowRight size={16} />
+                    </button>
+                  </div>
+                  {done && (
+                    <a
+                      className="download-button"
+                      href={`${output}?download=1`}
+                    >
+                      <ArrowDownToLine size={17} /> Download{" "}
+                      {job.mime?.startsWith("video") ? "MP4" : "WAV"}
+                      <Check size={15} />
+                    </a>
+                  )}
+                  {busy && (
+                    <button className="cancel-button" onClick={reset}>
+                      Cancel and remove file
+                    </button>
+                  )}
+                </div>
+              </section>
+            </div>
+          </div>
         </section>
+        <div className="section section-features">
+          <div className="wrap">
+            <section className="product-section">
+              <h2 className="product-title">What gets cleaner?</h2>
+              <div>
+                <p className="product-copy">
+                  Steady hiss, fans, and room noise. Music, other voices, and
+                  heavy wind may remain.
+                </p>
+              </div>
+            </section>
+            <section className="product-section">
+              <h2 className="product-title">Stronger isn’t always better.</h2>
+              <div>
+                <p className="product-copy">
+                  More reduction can soften your voice. Start with Balanced and
+                  compare both versions before saving.
+                </p>
+              </div>
+            </section>
+            <section className="product-section">
+              <h2 className="product-title">Your video stays a video.</h2>
+              <div>
+                <p className="product-copy">
+                  The audio gets cleaned and your video exports as MP4.
+                  Audio-only files download as WAV.
+                </p>
+              </div>
+            </section>
+            <section className="product-section">
+              <h2 className="product-title">Free. Open source. Yours.</h2>
+              <div>
+                <p className="product-copy">
+                  No subscriptions or credits. Run iloveclean on your own
+                  computer to keep recordings local.
+                </p>
+                <a
+                  className="section-link"
+                  href={REPO}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Get the source <ArrowUpRight size={14} />
+                </a>
+              </div>
+            </section>
+          </div>
+        </div>
       </main>
       <footer>
-        <a className="brand" href="/">
-          <span className="brand-icon">
-            <AudioLines size={22} />
+        <div className="wrap footer-row">
+          <span className="footer-copy">
+            iloveclean <span>— Less noise. More you.</span>
           </span>
-          ilove<span>clean</span>
-        </a>
-        <span>Less noise. More you.</span>
-        <a href={REPO} target="_blank" rel="noreferrer">
-          <Github size={16} /> Built in the open <ArrowRight size={14} />
-        </a>
+          <a
+            className="footer-copy by-ap"
+            href="https://apcodesphere.xyz"
+            target="_blank"
+            rel="noreferrer"
+          >
+            By ap <ArrowUpRight size={13} />
+          </a>
+        </div>
       </footer>
-    </>
+    </div>
   );
 }

@@ -215,8 +215,11 @@ test("studio uploads, processes, compares, exports, and works on mobile", async 
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Your voice.",
+    "iloveclean",
   );
+  await expect(
+    page.getByRole("link", { name: "Check out DRER" }),
+  ).toHaveAttribute("href", "https://drer.apcodesphere.xyz");
   await page.screenshot({
     path: "test-results/screenshots/studio.png",
     fullPage: true,
@@ -252,7 +255,7 @@ test("studio uploads, processes, compares, exports, and works on mobile", async 
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(
     page.getByRole("button", {
-      name: "Drop the noise right here.",
+      name: "Drop your audio or video here.",
       exact: false,
     }),
   ).toBeVisible();

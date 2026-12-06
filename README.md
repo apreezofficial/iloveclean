@@ -70,7 +70,7 @@ The API accepts a bounded multipart upload, probes the recording, starts FFmpeg 
 
 Files are uploaded to **the server running the app**; processing is not in the browser. Run locally if you want media to stay on your computer. Source uploads are removed after successful processing. Results expire one hour after upload; a minute-by-minute sweep deletes expired files. Failed/cancelled jobs are removed immediately. Restarted servers remove abandoned files once their hour expires. The remove-file button cancels the job and deletes its files. Temporary directories use private permissions.
 
-Use a **single long-running Node.js process** with a writable temporary disk, or the supplied Docker container. Jobs are held in memory and do not survive restarts. This implementation does not support multiple replicas or serverless hosting such as Vercel Functions. Put authentication, HTTPS, upload/request timeouts, and rate limits at your reverse proxy before exposing a shared instance publicly. The two-job limit protects one process, not a distributed deployment. Job URLs act as bearer secrets; do not share them. Google Fonts is used for UI typography; media is never sent there.
+Use a **single long-running Node.js process** with a writable temporary disk, or the supplied Docker container. Jobs are held in memory and do not survive restarts. This implementation does not support multiple replicas or serverless hosting such as Vercel Functions. Put authentication, HTTPS, upload/request timeouts, and rate limits at your reverse proxy before exposing a shared instance publicly. The two-job limit protects one process, not a distributed deployment. Job URLs act as bearer secrets; do not share them.
 
 ## Development and checks
 
@@ -90,7 +90,7 @@ Possible next steps: neural speech enhancement, streaming multipart uploads, dur
 
 ## Design
 
-The interface takes visual direction from [Enigma AI by Abu Rayhan](https://dribbble.com/shots/26590778-Enigma-AI-The-Future-of-Intelligent-Conversation): violet lighting, fluted backdrops, gradient typography, and translucent panels. Background graphics are implemented in CSS and SVG; the reference artwork is not bundled.
+The compact black-and-white interface adapts the supplied DRER HTML structure: a two-column hero, a working cleanup panel, four short explanatory sections, and a minimal footer. The navigation links to [DRER](https://drer.apcodesphere.xyz).
 
 ## License
 
