@@ -67,6 +67,7 @@ export default function PwaControls() {
     <div className="pwa-install">
       <button
         className="install-button"
+        aria-label="Install app"
         type="button"
         onClick={install}
         disabled={installing}

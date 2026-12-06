@@ -95,6 +95,10 @@ test.describe("iPhone installation", () => {
     await page.goto("/");
     await page.getByRole("button", { name: "Install app" }).click();
     await expect(page.getByRole("status")).toContainText("Add to Home Screen");
+    await page.setViewportSize({ width: 320, height: 700 });
+    await expect(
+      page.getByRole("button", { name: "Install app", exact: true }),
+    ).toBeVisible();
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
