@@ -49,6 +49,17 @@ docker compose up --build
 
 Open [localhost:3000](http://localhost:3000). The container includes FFmpeg and runs as a non-root user. Compose binds to localhost by default.
 
+## Deploy on Pxxl
+
+Import this repository with the root directory set to `/` and use its root `Dockerfile`. The single-stage build installs FFmpeg, includes development tools during compilation, then prunes them for production. No environment variables or third-party API keys are required.
+
+- Application port: `3000` (or set `PORT` to match the host).
+- Start command: use the Dockerfile default (`npm start`).
+- Health-check path: `/api/health`.
+- Run one instance; processing jobs are local to that instance.
+
+If a deployment from an older commit reports `cp: cannot stat '/app/node_modules'`, redeploy the latest commit: the old multi-stage Dockerfile required cross-stage copies that that build runner could not resolve.
+
 ## How the cleanup works
 
 The level selects an increasing `afftdn` noise-reduction amount and estimated noise floor, with a fixed noise floor at each level (adaptive tracking is disabled so it cannot override the selected strength). Rumble removal adds a high-pass filter from 85–145 Hz. Quieter pauses adds a soft gate after denoising. See [lib/filters.ts](lib/filters.ts) for the exact presets.

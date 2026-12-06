@@ -22,3 +22,22 @@ jobs:
         with:
           name: playwright-results
           path: test-results/
+
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t iloveclean:check .
+      - name: Verify container startup and FFmpeg
+        run: |
+          docker run -d --name iloveclean-check -p 3102:3000 iloveclean:check
+          trap 'docker logs iloveclean-check; docker rm -f iloveclean-check' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail http://127.0.0.1:3102/api/health; then
+              docker exec iloveclean-check ffmpeg -version
+              exit 0
+            fi
+            sleep 2
+          done
+          exit 1
