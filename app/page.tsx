@@ -20,6 +20,7 @@ import {
   Volume2,
   X,
 } from "lucide-react";
+import PwaControls from "./components/pwa-controls";
 import { LEVELS, type Settings } from "@/lib/filters";
 
 type Job = {
@@ -363,6 +364,7 @@ export default function Home() {
           <span className="open-label">OPEN SOURCE</span>
         </a>
         <nav aria-label="Main navigation">
+          <PwaControls />
           <a
             className="drer-link"
             href="https://drer.apcodesphere.xyz"

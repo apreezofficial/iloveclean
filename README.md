@@ -72,6 +72,12 @@ Files are uploaded to **the server running the app**; processing is not in the b
 
 Use a **single long-running Node.js process** with a writable temporary disk, or the supplied Docker container. Jobs are held in memory and do not survive restarts. This implementation does not support multiple replicas or serverless hosting such as Vercel Functions. Put authentication, HTTPS, upload/request timeouts, and rate limits at your reverse proxy before exposing a shared instance publicly. The two-job limit protects one process, not a distributed deployment. Job URLs act as bearer secrets; do not share them.
 
+## Install as an app
+
+Use the browser’s install action, or the **Install app** button when your browser offers it. On iPhone/iPad, open in Safari and use Share → Add to Home Screen. Production uses HTTPS; localhost also supports development testing.
+
+The manifest includes regular and maskable app icons plus an Apple touch icon. A service worker caches only the offline fallback and app icons. Uploads, job status, cleaned media, and downloads are never cached. Offline launches explain that cleanup requires a server connection; uploads are not queued. Worker updates activate after existing tabs close to avoid interrupting cleanup.
+
 ## Development and checks
 
 ```sh
@@ -92,7 +98,7 @@ Possible next steps: neural speech enhancement, streaming multipart uploads, dur
 
 The black-and-white interface puts the cleanup studio in a centered column at 75% desktop width, capped at 1200px, with a minimal header and footer. The navigation links to [DRER](https://drer.apcodesphere.xyz).
 
-The social preview uses a real 1200×630 screenshot of the empty studio (`public/og-image.png`). To refresh it after UI changes, build and start the app on port 3101, then run `npm run og:screenshot`. Set `OG_SCREENSHOT_URL` to use another local preview address. Open Graph and Twitter metadata use the same screenshot.
+The social preview uses the user-supplied 2336×1446 screenshot unchanged (`public/og-image.png`). Open Graph and Twitter metadata use a versioned URL to refresh the previous preview.
 
 ## License
 
